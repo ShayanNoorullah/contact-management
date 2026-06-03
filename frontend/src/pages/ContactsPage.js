@@ -95,6 +95,36 @@ const ContactsPage = () => {
     }
   };
 
+  const handleExport = async () => {
+    try {
+      const response = await contactService.exportContacts();
+      const url = window.URL.createObjectURL(new Blob([response.data], { type: 'text/csv' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', 'contacts.csv');
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
+      toast.success('Contacts exported!');
+    } catch {
+      toast.error('Failed to export contacts.');
+    }
+  };
+
+  const handleImport = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    e.target.value = '';
+    try {
+      const res = await contactService.importContacts(file);
+      toast.success(res.message || 'Contacts imported!');
+      fetchContacts();
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to import contacts.');
+    }
+  };
+
   const getInitials = (firstName, lastName) => {
     return `${firstName?.[0] || ''}${lastName?.[0] || ''}`.toUpperCase();
   };
@@ -161,9 +191,23 @@ const ContactsPage = () => {
       <main className="main-content">
         <div className="page-header">
           <h1>Contacts</h1>
-          <button className="btn btn-primary" style={{ width: 'auto' }} onClick={() => setShowCreateModal(true)}>
-            + New Contact
-          </button>
+          <div className="import-export-bar">
+            <button className="btn btn-secondary btn-sm" onClick={handleExport}>
+              ⬇ Export CSV
+            </button>
+            <label className="btn btn-secondary btn-sm" style={{ cursor: 'pointer' }}>
+              ⬆ Import CSV
+              <input
+                type="file"
+                accept=".csv"
+                style={{ display: 'none' }}
+                onChange={handleImport}
+              />
+            </label>
+            <button className="btn btn-primary" style={{ width: 'auto' }} onClick={() => setShowCreateModal(true)}>
+              + New Contact
+            </button>
+          </div>
         </div>
 
         <div className="search-bar">

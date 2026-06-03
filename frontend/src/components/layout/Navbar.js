@@ -18,10 +18,16 @@ const Navbar = () => {
 
   return (
     <nav className="navbar">
-      <Link to="/contacts" className="navbar-brand">
+      <Link to="/dashboard" className="navbar-brand">
         📇 ContactHub
       </Link>
       <div className="navbar-nav">
+        <Link
+          to="/dashboard"
+          className={`nav-link ${location.pathname === '/dashboard' ? 'active' : ''}`}
+        >
+          Dashboard
+        </Link>
         <Link
           to="/contacts"
           className={`nav-link ${location.pathname === '/contacts' ? 'active' : ''}`}

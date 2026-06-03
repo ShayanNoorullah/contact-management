@@ -10,11 +10,14 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api/contacts")
@@ -85,6 +88,33 @@ public class ContactController {
         Long userId = resolveUserId(userDetails);
         contactService.deleteContact(id, userId);
         return ResponseEntity.ok(ApiResponse.success("Contact deleted successfully"));
+    }
+
+    @GetMapping("/export")
+    public ResponseEntity<byte[]> exportContacts(
+            @AuthenticationPrincipal UserDetails userDetails) {
+
+        logger.info("GET /api/contacts/export");
+        Long userId = resolveUserId(userDetails);
+        byte[] csv = contactService.exportContactsToCsv(userId);
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.parseMediaType("text/csv"));
+        headers.setContentDispositionFormData("attachment", "contacts.csv");
+        headers.setContentLength(csv.length);
+
+        return ResponseEntity.ok().headers(headers).body(csv);
+    }
+
+    @PostMapping("/import")
+    public ResponseEntity<ApiResponse<String>> importContacts(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @RequestParam("file") MultipartFile file) {
+
+        logger.info("POST /api/contacts/import");
+        Long userId = resolveUserId(userDetails);
+        int count = contactService.importContactsFromCsv(userId, file);
+        return ResponseEntity.ok(ApiResponse.success("Imported " + count + " contacts successfully", count + " contacts imported"));
     }
 
     private Long resolveUserId(UserDetails userDetails) {
