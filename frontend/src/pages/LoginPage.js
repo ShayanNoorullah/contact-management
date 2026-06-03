@@ -23,7 +23,7 @@ const LoginPage = () => {
       if (res.success) {
         login(res.data, res.data.token);
         toast.success('Welcome back!');
-        navigate('/contacts');
+        navigate('/dashboard');
       }
     } catch (err) {
       const msg = err.response?.data?.message || 'Login failed. Please check your credentials.';

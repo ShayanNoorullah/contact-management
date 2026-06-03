@@ -21,11 +21,11 @@ export default function DashboardPage() {
           authService.getProfile(),
           contactService.getContacts(0, 5),
         ]);
-        setProfile(profileRes.data.data);
+        setProfile(profileRes.data);
         const contactData = contactsRes.data;
         setStats({
-          total: contactData.data?.totalElements ?? 0,
-          recent: contactData.data?.content ?? [],
+          total: contactData?.totalElements ?? 0,
+          recent: contactData?.content ?? [],
         });
       } catch {
         toast.error('Failed to load dashboard data.');
