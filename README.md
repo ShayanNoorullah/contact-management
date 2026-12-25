@@ -2,6 +2,18 @@
 
 A full-stack web application for managing personal and professional contacts, built with Spring Boot and React.js.
 
+## Live demo
+
+**[contacts.shayannoorullah.tech](https://contacts.shayannoorullah.tech)**
+
+The live site runs the React app in demo mode: it ships with sample contacts and keeps every change in your own browser, so you can try it without the backend. Sign in with:
+
+| Email | Password |
+|-------|----------|
+| demo@contacthub.app | demo1234 |
+
+You can also register a new account on the demo site.
+
 ## Tech Stack
 
 **Backend**
@@ -66,6 +78,11 @@ npm start
 ```
 
 The app will open at `http://localhost:3000`.
+
+Optional settings (see `frontend/.env.example`):
+
+- `REACT_APP_API_URL`: backend address when it is not on the same origin.
+- `REACT_APP_DEMO=true`: run on sample data in the browser, with no backend.
 
 ---
 

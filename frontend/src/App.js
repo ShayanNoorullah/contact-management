@@ -9,6 +9,7 @@ import ContactsPage from './pages/ContactsPage';
 import ProfilePage from './pages/ProfilePage';
 import DashboardPage from './pages/DashboardPage';
 import './App.css';
+import './theme.css';
 
 const PrivateRoute = ({ children }) => {
   const { token, loading } = useAuth();

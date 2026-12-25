@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import Icon from '../components/Icon';
 import { toast } from 'react-toastify';
 import Navbar from '../components/layout/Navbar';
 import ContactFormModal from '../components/contacts/ContactFormModal';
@@ -193,10 +194,10 @@ const ContactsPage = () => {
           <h1>Contacts</h1>
           <div className="import-export-bar">
             <button className="btn btn-secondary btn-sm" onClick={handleExport}>
-              ⬇ Export CSV
+              <Icon name="download" /> Export CSV
             </button>
             <label className="btn btn-secondary btn-sm" style={{ cursor: 'pointer' }}>
-              ⬆ Import CSV
+              <Icon name="upload" /> Import CSV
               <input
                 type="file"
                 accept=".csv"
@@ -205,12 +206,13 @@ const ContactsPage = () => {
               />
             </label>
             <button className="btn btn-primary" style={{ width: 'auto' }} onClick={() => setShowCreateModal(true)}>
-              + New Contact
+              <Icon name="plus" /> New contact
             </button>
           </div>
         </div>
 
         <div className="search-bar">
+          <Icon name="search" className="search-icon" />
           <input
             type="text"
             placeholder="Search by name..."
@@ -231,7 +233,7 @@ const ContactsPage = () => {
             </div>
           ) : contacts.length === 0 ? (
             <div className="empty-state">
-              <div style={{ fontSize: '3rem' }}>📭</div>
+              <div className="empty-icon"><Icon name="inbox" size={36} /></div>
               <p>{search ? 'No contacts match your search.' : 'No contacts yet. Add your first one!'}</p>
             </div>
           ) : (
@@ -282,13 +284,13 @@ const ContactsPage = () => {
                             className="btn btn-secondary btn-sm"
                             onClick={() => setEditingContact(contact)}
                           >
-                            ✏️ Edit
+                            <Icon name="edit" /> Edit
                           </button>
                           <button
                             className="btn btn-danger btn-sm"
                             onClick={() => setDeletingContact(contact)}
                           >
-                            🗑 Delete
+                            <Icon name="trash" /> Delete
                           </button>
                         </div>
                       </td>

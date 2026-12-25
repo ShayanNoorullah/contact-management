@@ -1,4 +1,5 @@
 import React from 'react';
+import Icon from '../Icon';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 
@@ -19,7 +20,7 @@ const Navbar = () => {
   return (
     <nav className="navbar">
       <Link to="/dashboard" className="navbar-brand">
-        📇 ContactHub
+        <span className="brand-mark"><Icon name="book" size={18} /></span> ContactHub
       </Link>
       <div className="navbar-nav">
         <Link
@@ -38,10 +39,10 @@ const Navbar = () => {
           to="/profile"
           className={`nav-link ${location.pathname === '/profile' ? 'active' : ''}`}
         >
-          <span>{initials}</span> {user?.firstName}
+          <span className="nav-avatar">{initials}</span> {user?.firstName}
         </Link>
         <button className="btn btn-secondary btn-sm" onClick={handleLogout}>
-          Logout
+          <Icon name="logout" /> Sign out
         </button>
       </div>
     </nav>

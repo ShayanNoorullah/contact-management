@@ -1,9 +1,14 @@
 import axios from 'axios';
+import { installDemoBackend } from '../demo/backend';
+
+export const DEMO = process.env.REACT_APP_DEMO === 'true';
 
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: (process.env.REACT_APP_API_URL || '') + '/api',
   headers: { 'Content-Type': 'application/json' },
 });
+
+if (DEMO) installDemoBackend(api);
 
 // attach JWT to every request
 api.interceptors.request.use(

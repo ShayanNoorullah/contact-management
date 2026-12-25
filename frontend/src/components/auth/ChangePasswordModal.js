@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Icon from '../Icon';
 import { toast } from 'react-toastify';
 import authService from '../../services/authService';
 
@@ -47,7 +48,7 @@ const ChangePasswordModal = ({ onClose }) => {
       <div className="modal modal-sm" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <h3>Change Password</h3>
-          <button className="btn-icon" onClick={onClose}>✕</button>
+          <button className="btn-icon" onClick={onClose} aria-label="Close"><Icon name="x" /></button>
         </div>
 
         {error && <div className="error-message">{error}</div>}

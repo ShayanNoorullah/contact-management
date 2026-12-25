@@ -857,7 +857,6 @@ body {
   .dashboard-stats  { grid-template-columns: 1fr; }
   .dashboard-grid   { grid-template-columns: 1fr; }
   .import-export-bar { flex-wrap: wrap; }
-}
   .main-content { padding: 1rem; }
   .form-row { grid-template-columns: 1fr; }
   .contacts-table th:nth-child(3),

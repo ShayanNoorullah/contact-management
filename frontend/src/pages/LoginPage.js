@@ -3,6 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { useAuth } from '../context/AuthContext';
 import authService from '../services/authService';
+import { DEMO } from '../services/api';
+import { DEMO_CREDENTIALS } from '../demo/backend';
 
 const LoginPage = () => {
   const [username, setUsername] = useState('');
@@ -38,6 +40,22 @@ const LoginPage = () => {
       <div className="auth-card">
         <h2>Welcome Back</h2>
         <p className="subtitle">Sign in to your account</p>
+
+        {DEMO && (
+          <div className="demo-hint">
+            <div>
+              <strong>Try the demo</strong>
+              <span>{DEMO_CREDENTIALS.username} / {DEMO_CREDENTIALS.password}</span>
+            </div>
+            <button
+              type="button"
+              className="btn-link"
+              onClick={() => { setUsername(DEMO_CREDENTIALS.username); setPassword(DEMO_CREDENTIALS.password); }}
+            >
+              Fill it in
+            </button>
+          </div>
+        )}
 
         {error && <div className="error-message">{error}</div>}
 

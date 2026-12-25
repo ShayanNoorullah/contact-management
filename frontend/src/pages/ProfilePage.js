@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import Icon from '../components/Icon';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import Navbar from '../components/layout/Navbar';
@@ -87,7 +88,7 @@ const ProfilePage = () => {
                 className="btn btn-secondary"
                 onClick={() => setShowPasswordModal(true)}
               >
-                🔒 Change Password
+                <Icon name="lock" /> Change Password
               </button>
               <button className="btn btn-danger" onClick={handleLogout}>
                 Logout

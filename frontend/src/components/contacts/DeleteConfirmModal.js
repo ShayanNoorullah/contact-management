@@ -1,4 +1,5 @@
 import React from 'react';
+import Icon from '../Icon';
 
 const DeleteConfirmModal = ({ contact, onClose, onConfirm, loading }) => {
   return (
@@ -6,7 +7,7 @@ const DeleteConfirmModal = ({ contact, onClose, onConfirm, loading }) => {
       <div className="modal modal-sm" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <h3>Delete Contact</h3>
-          <button className="btn-icon" onClick={onClose}>✕</button>
+          <button className="btn-icon" onClick={onClose} aria-label="Close"><Icon name="x" /></button>
         </div>
 
         <p style={{ color: '#555', lineHeight: '1.5' }}>

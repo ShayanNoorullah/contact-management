@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import Icon from '../Icon';
 
 const EMAIL_LABELS = ['work', 'personal', 'other'];
 const PHONE_LABELS = ['work', 'home', 'personal', 'mobile', 'other'];
@@ -76,7 +77,7 @@ const ContactFormModal = ({ contact, onClose, onSave, loading }) => {
       <div className="modal" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <h3>{contact ? 'Edit Contact' : 'New Contact'}</h3>
-          <button className="btn-icon" onClick={onClose}>✕</button>
+          <button className="btn-icon" onClick={onClose} aria-label="Close"><Icon name="x" /></button>
         </div>
 
         <form onSubmit={handleSubmit}>
@@ -134,9 +135,7 @@ const ContactFormModal = ({ contact, onClose, onSave, loading }) => {
                   ))}
                 </select>
                 {form.emails.length > 1 && (
-                  <button type="button" className="btn-icon" onClick={() => removeEmail(index)}>
-                    🗑
-                  </button>
+                  <button type="button" className="btn-icon" onClick={() => removeEmail(index)} aria-label="Remove"><Icon name="trash" /></button>
                 )}
               </div>
             ))}
@@ -166,9 +165,7 @@ const ContactFormModal = ({ contact, onClose, onSave, loading }) => {
                   ))}
                 </select>
                 {form.phones.length > 1 && (
-                  <button type="button" className="btn-icon" onClick={() => removePhone(index)}>
-                    🗑
-                  </button>
+                  <button type="button" className="btn-icon" onClick={() => removePhone(index)} aria-label="Remove"><Icon name="trash" /></button>
                 )}
               </div>
             ))}
