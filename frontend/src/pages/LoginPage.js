@@ -15,13 +15,12 @@ const LoginPage = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const signIn = async (user, pass) => {
     setError('');
     setLoading(true);
 
     try {
-      const res = await authService.login(username, password);
+      const res = await authService.login(user, pass);
       if (res.success) {
         login(res.data, res.data.token);
         toast.success('Welcome back!');
@@ -35,6 +34,13 @@ const LoginPage = () => {
     }
   };
 
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    signIn(username, password);
+  };
+
+  const openDemo = () => signIn(DEMO_CREDENTIALS.username, DEMO_CREDENTIALS.password);
+
   return (
     <div className="auth-container">
       <div className="auth-card">
@@ -45,14 +51,10 @@ const LoginPage = () => {
           <div className="demo-hint">
             <div>
               <strong>Try the demo</strong>
-              <span>{DEMO_CREDENTIALS.username} / {DEMO_CREDENTIALS.password}</span>
+              <span>Sample contacts, saved only in this browser.</span>
             </div>
-            <button
-              type="button"
-              className="btn-link"
-              onClick={() => { setUsername(DEMO_CREDENTIALS.username); setPassword(DEMO_CREDENTIALS.password); }}
-            >
-              Fill it in
+            <button type="button" className="btn btn-primary btn-sm demo-btn" onClick={openDemo} disabled={loading}>
+              Open demo
             </button>
           </div>
         )}
